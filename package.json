@@ -1,0 +1,23 @@
+{
+  "name": "mcp-computer-use-full",
+  "version": "1.0.0",
+  "description": "Full-featured MCP Computer Use server for Claude Code — unlocks all macOS automation capabilities beyond the built-in computer-use plugin",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "claude",
+    "computer-use",
+    "automation",
+    "macos",
+    "model-context-protocol"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.3.6"
+  }
+}
