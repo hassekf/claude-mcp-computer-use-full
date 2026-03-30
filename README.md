@@ -10,18 +10,18 @@ Claude Code ships with a built-in `computer-use` plugin, but it comes with signi
 
 ## What's different from the built-in plugin?
 
-| Feature | Built-in `computer-use` | This server |
-|---|---|---|
-| Screenshot | Requires app-level grants | Works immediately (uses `screencapture`) |
-| Mouse clicks | Limited, permission prompts | Full left/right/double click at any coordinate |
-| Drag & drop | Not available | Native click-drag support |
-| Scroll | Basic | Horizontal + vertical, at any position |
-| Keyboard combos | Limited | Full key map (F1-F12, modifiers, all characters) |
-| Type text | Basic | AppleScript keystroke — works in any focused app |
-| Open apps | Requires approval per app | Direct `activate` — any app, instantly |
-| Cursor position | Not available | Get current mouse coordinates |
-| Region screenshot | Not available | Capture a specific rectangle of the screen |
-| Permission hassle | Per-app, per-action grants | **Zero** — one-time Accessibility grant only |
+| Feature           | Built-in `computer-use`     | This server                                      |
+| ----------------- | --------------------------- | ------------------------------------------------ |
+| Screenshot        | Requires app-level grants   | Works immediately (uses `screencapture`)         |
+| Mouse clicks      | Limited, permission prompts | Full left/right/double click at any coordinate   |
+| Drag & drop       | Not available               | Native click-drag support                        |
+| Scroll            | Basic                       | Horizontal + vertical, at any position           |
+| Keyboard combos   | Limited                     | Full key map (F1-F12, modifiers, all characters) |
+| Type text         | Basic                       | AppleScript keystroke — works in any focused app |
+| Open apps         | Requires approval per app   | Direct `activate` — any app, instantly           |
+| Cursor position   | Not available               | Get current mouse coordinates                    |
+| Region screenshot | Not available               | Capture a specific rectangle of the screen       |
+| Permission hassle | Per-app, per-action grants  | **Zero** — one-time Accessibility grant only     |
 
 In short: this is the **unthrottled** version. If you want Claude to truly operate your Mac like a human would, this is it.
 
@@ -32,6 +32,7 @@ In short: this is the **unthrottled** version. If you want Claude to truly opera
 - **macOS** (Ventura 13+ recommended)
 - **Node.js** 18+
 - **Accessibility permissions** — The terminal you run Claude Code from (Terminal.app, iTerm2, Warp, etc.) must be granted Accessibility access:
+
   > System Settings → Privacy & Security → Accessibility → enable your terminal app
 
   Without this, mouse/keyboard events will silently fail.
@@ -43,7 +44,7 @@ In short: this is the **unthrottled** version. If you want Claude to truly opera
 ### 1. Clone and install dependencies
 
 ```bash
-git clone https://github.com/YOUR_USER/mcp-computer-use-full.git
+git clone https://github.com/hassekf/mcp-computer-use-full.git
 cd mcp-computer-use-full
 npm install
 ```
@@ -83,6 +84,7 @@ mcp__computer-use-full__cursor_position
 ## Tools Reference
 
 ### `screenshot`
+
 Capture the entire screen or a specific region. Returns a base64 PNG image.
 
 ```
@@ -90,6 +92,7 @@ region (optional): { x, y, w, h }  — omit for full screen
 ```
 
 ### `left_click` / `right_click`
+
 Click at exact pixel coordinates.
 
 ```
@@ -97,6 +100,7 @@ x: number, y: number
 ```
 
 ### `double_click`
+
 Double-click at coordinates (for selecting words, opening files, etc.).
 
 ```
@@ -104,6 +108,7 @@ x: number, y: number
 ```
 
 ### `mouse_move`
+
 Move the cursor without clicking.
 
 ```
@@ -111,6 +116,7 @@ x: number, y: number
 ```
 
 ### `left_click_drag`
+
 Click-and-drag from one point to another (for resizing windows, moving objects, etc.).
 
 ```
@@ -118,6 +124,7 @@ startX, startY, endX, endY: number
 ```
 
 ### `scroll`
+
 Scroll at a specific position. Supports both axes.
 
 ```
@@ -127,6 +134,7 @@ deltaX: number  — positive = right, negative = left (default: 0)
 ```
 
 ### `key`
+
 Press any key combination. Uses `+` to combine modifiers.
 
 ```
@@ -134,6 +142,7 @@ combo: string
 ```
 
 Examples:
+
 - `"return"` — press Enter
 - `"command+a"` — select all
 - `"command+shift+s"` — save as
@@ -143,6 +152,7 @@ Examples:
 Supported modifiers: `command` / `cmd`, `shift`, `option` / `alt`, `control` / `ctrl`
 
 ### `type`
+
 Type arbitrary text into the currently focused application.
 
 ```
@@ -150,6 +160,7 @@ text: string
 ```
 
 ### `open_application`
+
 Open or bring an application to the foreground.
 
 ```
@@ -157,6 +168,7 @@ app: string  — e.g. "Google Chrome", "Safari", "Finder"
 ```
 
 ### `cursor_position`
+
 Get the current mouse cursor coordinates. Returns `{ x, y }`.
 
 No parameters.
